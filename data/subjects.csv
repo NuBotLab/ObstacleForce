@@ -1,0 +1,5 @@
+subject,code,sex,age,height_cm,body_mass_kg,trials,note
+S1,A,male,27,178,75.3,158,body mass = quiet-standing load on the force plates
+S2,B,male,27,178,72,173,
+S3,C,male,34,164,62,105,all tasks except BeamTraverse-Large/-Small and CrouchedTraverse
+S4,C,male,26,181,101.5,29,BeamTraverse-Large/-Small and CrouchedTraverse only

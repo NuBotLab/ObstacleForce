@@ -1,0 +1,15 @@
+configuration,abbrev,task,description,trials,S1,S2,S3,S4,duration_min,plates
+BeamTraverse-Large,BT-L,BT,walk up a ramp and along a raised narrow beam (large),33,15,15,0,3,8.04,9
+BeamTraverse-Small,BT-S,BT,walk up a ramp and along a raised narrow beam (small),41,12,14,0,15,6.58,9
+CrouchedTraverse,CT,CT,crouched walk under a low bridge between posts,33,11,11,0,11,4.95,9
+FiveStepPoleRun,5PR,5PR,run across five stepping stakes,29,10,10,9,0,4.15,8
+GapJumpVault-Large,GJV-L,GJV,"jump a gap, then vault a box with one hand (large)",39,14,25,0,0,6.98,8
+GapJumpVault-Small,GJV-S,GJV,"jump a gap, then jump over a low box (small)",28,13,15,0,0,4.82,9
+OverheadLadder-Large,OHL-L,OHL,traverse an overhead ladder (large),30,3,3,24,0,11.97,9
+OverheadLadder-Small,OHL-S,OHL,traverse an overhead ladder (small),66,25,25,16,0,23.84,9
+PitDropClimb-Large,PDC-L,PDC,drop into a pit and climb out (large),18,5,5,8,0,7.67,9
+PitDropClimb-Small,PDC-S,PDC,drop into a pit and climb out (small),30,9,11,10,0,9.15,9
+ThreeStepPoleRun,3PR,3PR,run across three stepping stakes,28,10,10,8,0,2.89,8
+WallClimbOver-Large,WCO-L,WCO,climb over a wall with hand support (large),30,10,10,10,0,4.54,9
+WallClimbOver-Small,WCO-S,WCO,climb over a wall with hand support (small),30,10,10,10,0,4.03,9
+WindowPassThrough,WPT,WPT,pass through a window opening,30,11,9,10,0,3.73,9

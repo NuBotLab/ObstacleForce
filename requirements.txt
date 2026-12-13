@@ -1,0 +1,11 @@
+# loaders and examples
+numpy
+matplotlib
+mujoco>=3.2
+# processing, validation, figures
+scipy
+pandas
+tabulate
+mink
+qpsolvers[daqp]
+# tracking benchmark (CUDA GPU): mjlab==1.6.0 (installs torch, mujoco-warp)

@@ -1,0 +1,20 @@
+clip,configuration,subject,category,reason
+BeamTraverse-Large_008_A,BeamTraverse-Large,S1,motion aborted,"aborted: stopped at ramp top, no landing, no event-table row"
+BeamTraverse-Large_017_B,BeamTraverse-Large,S2,motion aborted,"aborted: jumped off after ~0.5 m on the beam, no event-table row"
+BeamTraverse-Small_002_A,BeamTraverse-Small,S1,capture lost,"mocap frame drops: 76% held frames while moving, longest 18 frames"
+BeamTraverse-Small_017_B,BeamTraverse-Small,S2,capture lost,"mocap frame drops: 75% held frames while moving, longest 17 frames"
+WindowPassThrough_033_C,WindowPassThrough,S3,skeleton solve,bad skeleton solve: BVH toes >= 25 cm from annotated marker toes at any offset
+BeamTraverse-Small_007_A,BeamTraverse-Small,S1,capture lost,"mocap lost the drop landing (47 frozen frames, ~0.39 s)"
+BeamTraverse-Small_015_A,BeamTraverse-Small,S1,capture lost,"mocap lost the drop landing (23 frozen frames, ~0.19 s)"
+OverheadLadder-Large_210_C,OverheadLadder-Large,S3,capture lost,mocap lost 27 frames during the ladder traverse
+OverheadLadder-Large_302_C,OverheadLadder-Large,S3,capture lost,"tracking lost: last 5.5 s frozen, 92 frames lost mid-course"
+OverheadLadder-Large_301_C,OverheadLadder-Large,S3,capture lost,"8 long tracking gaps (0.3-1.1 s) during the climb, cannot be filled"
+OverheadLadder-Large_209_C,OverheadLadder-Large,S3,skeleton solve,hip-shoulder twist jumps to ~180 deg for ~1 s at the platform top (marker L/R swap)
+OverheadLadder-Large_213_C,OverheadLadder-Large,S3,skeleton solve,hip-shoulder twist jumps to ~180 deg for ~1.4 s at the platform top (marker L/R swap)
+FiveStepPoleRun_024_C,FiveStepPoleRun,S3,plates,force plates do not match the feet (IoU 0.00)
+GapJumpVault-Large_002_A,GapJumpVault-Large,S1,plates,force plates do not match the feet (IoU 0.30)
+GapJumpVault-Small_007_A,GapJumpVault-Small,S1,plates,annotated plates 1/2/3 carry no load (force missing)
+GapJumpVault-Small_010_A,GapJumpVault-Small,S1,plates,annotated plates 1/2/3 carry no load (force missing)
+PitDropClimb-Large_012_C,PitDropClimb-Large,S3,plates,force plates do not match the feet (IoU 0.49)
+ThreeStepPoleRun_029_C,ThreeStepPoleRun,S3,plates,"force plates do not match the feet (IoU 0.00), short net progress"
+FiveStepPoleRun_011_B,FiveStepPoleRun,S2,event annotation,no event-table entry; only three of the five stake contacts found on the plates

@@ -1,0 +1,107 @@
+% Fig. 2 ObstacleForce: processing pipeline (left) and release layout (right).
+% v2: grid layout, obstacle reconstruction step, colour link between outputs and release folders,
+% release tree = actual release_ObstacleForce layout (no tools/). Backup of v1: fig2_pipeline_v1_20261211.tex.bak
+\documentclass[border=3pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,backgrounds}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[scaled=0.92]{beramono}
+% palette (same as the data figures): ink, secondary ink, categorical slots
+\definecolor{ink}{HTML}{0B0B0B}
+\definecolor{ink2}{HTML}{52514E}
+\definecolor{muted}{HTML}{9A9893}
+\definecolor{line}{HTML}{C9C7C1}
+\definecolor{src}{HTML}{F2F1EE}
+\definecolor{hum}{HTML}{EB6834}
+\definecolor{obs}{HTML}{1BAF7A}
+\definecolor{rob}{HTML}{2A78D6}
+\newcommand{\ttl}[1]{{\footnotesize\bfseries\color{ink}#1}}
+\newcommand{\dtl}[1]{{\color{ink2}#1}}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw=line, line width=0.6pt, rounded corners=2.5pt, align=center, inner sep=3.2pt,
+              text width=31mm, minimum height=11mm, fill=white},
+  wide/.style={box, text width=46.5mm},
+  srcbox/.style={wide, fill=src, draw=line},
+  out/.style={box, line width=0.8pt, minimum height=10.5mm, draw=#1, fill=#1!9},
+  ar/.style={-{Stealth[length=1.7mm, width=1.3mm]}, ink2, line width=0.6pt},
+  stage/.style={rotate=90, font=\footnotesize\bfseries, text=ink2, anchor=south, inner sep=1.2mm},
+  sbar/.style={ink2!70, line width=1.1pt, line cap=round}]
+\def\cA{0mm} \def\cB{36mm} \def\cC{72mm}
+% ---------------- capture
+\node[srcbox] (mocap) at (8mm,0) {\ttl{Motion capture}\\\dtl{60 cameras, 50 markers, 120 Hz\\solved skeleton (BVH)}};
+\node[srcbox] (plates) at (64mm,0) {\ttl{Force plates}\\\dtl{9 plates, 1000 Hz stream\\and export at the motion frame rate}};
+% ---------------- processing
+\node[wide, below=5mm of mocap] (clean) {\ttl{Motion cleaning}\\\dtl{frozen and repeated frames, root jumps\\335 trials repaired, 19 removed}};
+\node[wide, below=5mm of plates] (force) {\ttl{Force merging}\\\dtl{stream offset, gap filling\\static obstacle load removed}};
+\path (clean.south) ++(0,-5mm) coordinate (cy);
+\node[box, anchor=north, text width=103mm, minimum height=8mm] (contact) at (\cB,0 |- cy)
+  {\ttl{Contact labels}\quad\dtl{plate under each foot (event table + CoP), hand contacts, fully measured frames}};
+% ---------------- retargeting
+\path (contact.south) ++(0,-5mm) coordinate (ry);
+\node[box, anchor=north, minimum height=17mm] (geo) at (\cB,0 |- ry)
+  {\ttl{Obstacle geometry}\\\dtl{support heights, edges and\\rungs from the contacts}};
+\node[box, anchor=north, minimum height=17mm] (rt) at (\cC,0 |- ry)
+  {\ttl{Robot references}\\\dtl{4 robots, segment mapping\\whole-trajectory optimization\\kinematic and dynamic\\(measured-force target)}};
+% ---------------- release
+\path (rt.south) ++(0,-6mm) coordinate (oy);
+\node[out=hum, anchor=north] (hout) at (\cA,0 |- oy) {\ttl{\color{hum!80!black}human/}\\\dtl{motion, forces, contacts}};
+\node[out=obs, anchor=north] (oout) at (\cB,0 |- oy) {\ttl{\color{obs!75!black}obstacles/}\\\dtl{geometry, MuJoCo scenes}};
+\node[out=rob, anchor=north] (rout) at (\cC,0 |- oy) {\ttl{\color{rob!85!black}robots/ \ benchmark/}\\\dtl{references, models, scenes}};
+% ---------------- arrows
+\draw[ar] (mocap) -- (clean);
+\draw[ar] (plates) -- (force);
+\draw[ar] (clean) -- (clean |- contact.north);
+\draw[ar] (force) -- (force |- contact.north);
+\draw[ar] (contact.south -| hout.north) -- (hout.north);
+\draw[ar] (contact.south -| geo.north) -- (geo.north);
+\draw[ar] (contact.south -| rt.north) -- (rt.north);
+\draw[ar] (geo) -- (rt);
+\draw[ar] (geo) -- (oout);
+\draw[ar] (rt) -- (rout);
+% ---------------- stage labels
+% a bar next to each stage, spanning its boxes, with the label on the left of the bar
+\path (contact.west) ++(-2.5mm,0) coordinate (sx);
+\foreach \top/\bot/\lab in {mocap.north/mocap.south/Capture, clean.north/contact.south/Processing,
+                            rt.north/rt.south/Retargeting, hout.north/hout.south/Release} {
+  \draw[sbar] ($(sx |- \top)+(0,-0.6mm)$) -- ($(sx |- \bot)+(0,0.6mm)$);
+  \node[stage] at ($(sx |- \top)!0.5!(sx |- \bot)$) {\lab};
+}
+% ---------------- release tree
+\def\tx{101mm} \def\ty{5.2mm} \def\dy{4.55mm} \def\ind{4.2mm}
+\newcommand{\ent}[4][ink]{\node[anchor=west, inner sep=0.6pt, font=\ttfamily\scriptsize, text=#1]
+  (t#3) at ($(\tx,\ty)+(#2*\ind,-#3*\dy)$) {#4};}
+\newcommand{\vln}[3]{\draw[line, line width=0.5pt] ($(\tx,\ty)+(#1*\ind+1.4mm,-#2*\dy-1.6mm)$) |- ($(\tx,\ty)+(#1*\ind+\ind-0.5mm,-#3*\dy)$);}
+\newcommand{\tck}[2]{\draw[line, line width=0.5pt] ($(\tx,\ty)+(#1*\ind+1.4mm,-#2*\dy)$) -- ($(\tx,\ty)+(#1*\ind+\ind-0.5mm,-#2*\dy)$);}
+\ent{0}{0}{\bfseries ObstacleForce/}
+\ent[ink2]{1}{1}{README.md \ LICENSE \ SHA256SUMS.txt}
+\ent[ink2]{1}{2}{subjects.csv \ tasks.csv \ trials.csv}
+\ent[ink2]{1}{3}{removed\_trials.csv \ repair\_log.csv}
+\ent[hum!80!black]{1}{4}{\bfseries human/<Task>/<trial>/}
+\ent[ink2]{2}{5}{motion.bvh}
+\ent[ink2]{2}{6}{forces\_120hz.csv \ forces\_1000hz.csv}
+\ent[ink2]{2}{7}{contacts.csv \ events.json \ qc.json}
+\ent[obs!75!black]{1}{8}{\bfseries obstacles/<Task>/}
+\ent[ink2]{2}{9}{geometry.json \ scene.xml}
+\ent[rob!85!black]{1}{10}{\bfseries robots/<Robot>/}
+\ent[ink2]{2}{11}{model/}
+\ent[ink2]{2}{12}{Kinematic/<Task>/<trial>.npz}
+\ent[ink2]{2}{13}{Dynamic/<Task>/<trial>.npz}
+\ent[ink2]{2}{14}{retarget\_summary.csv}
+\ent[rob!85!black]{1}{15}{\bfseries benchmark/}
+\ent[ink2]{2}{16}{protocol.csv}
+\ent[ink2]{2}{17}{<Robot>/ \ scenes/}
+% guide lines: level-0 spine to the last level-1 entry, level-1 spines to their children
+\vln{0}{0}{15} \foreach \r in {1,2,3,4,8,10} {\tck{0}{\r}}
+\vln{1}{4}{7} \foreach \r in {5,6} {\tck{1}{\r}}
+\vln{1}{8}{9}
+\vln{1}{10}{14} \foreach \r in {11,12,13} {\tck{1}{\r}}
+\vln{1}{15}{17} \tck{1}{16}
+\begin{scope}[on background layer]
+  \node[draw=line, line width=0.6pt, rounded corners=2.5pt, fill=src!45, inner sep=3.5mm,
+        fit=(t0) (t6) (t12) (t17)] (treebox) {};
+\end{scope}
+\node[anchor=south west, font=\footnotesize\bfseries, text=ink2, inner sep=0pt] at ($(treebox.north west)+(0,1.4mm)$) {Released files};
+\end{tikzpicture}
+\end{document}

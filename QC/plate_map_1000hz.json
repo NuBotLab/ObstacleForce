@@ -1,0 +1,257 @@
+{
+ "note": "OverheadLadder-Small sessions 102-140: the mocap export (forces_120hz, CoP, plate geometry) omits plate 3 of the 1000 Hz plate file and numbers plates 4-8 as 3-7. The 1000 Hz plate ids and the event-table plate ids of these trials are mapped to the export numbering (verified by force correlation).",
+ "map": {
+  "OverheadLadder-Small_102_A": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_103_A": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_104_A": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_105_A": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_106_A": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_107_A": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_108_A": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_109_A": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_111_A": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_112_A": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_113_A": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_114_A": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_115_A": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_116_A": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_117_A": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_118_B": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_119_B": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_120_B": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_122_B": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_123_B": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_124_B": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_125_B": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_126_B": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_127_B": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_128_B": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_129_B": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_130_B": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_131_B": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_133_B": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_134_B": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_135_C": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_136_C": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_137_C": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_138_C": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_139_C": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  },
+  "OverheadLadder-Small_140_C": {
+   "4": 3,
+   "5": 4,
+   "6": 5,
+   "7": 6,
+   "8": 7
+  }
+ }
+}
